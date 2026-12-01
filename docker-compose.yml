@@ -17,7 +17,7 @@ services:
   postgres:
     logging: *default-logging
     mem_limit: 4g
-    image: timescale/timescaledb:latest-pg16@sha256:d8336a5c9cc49bdbf1e935234e8c87ab64b6d6d195fd2ecedff7b00185557631
+    image: timescale/timescaledb:latest-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-pegana}
@@ -39,7 +39,7 @@ services:
     logging: *default-logging
     # Allows the configured 512 MiB data ceiling plus Redis process overhead.
     mem_limit: 640m
-    image: redis:7-alpine@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     restart: unless-stopped
     volumes: [redisdata:/data]
     read_only: true
@@ -469,7 +469,7 @@ services:
 
   prometheus:
     logging: *default-logging
-    image: prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     restart: unless-stopped
     read_only: true
     tmpfs: [/tmp]
@@ -536,7 +536,7 @@ services:
   # deploy.sh's post-deploy check fails when a long-running service has no
   # container.
   alertmanager:
-    image: prom/alertmanager:v0.33.1@sha256:9e082985f56f4c8c9f724e18f2288c6708f472e56a5286b8863d080434ea065d
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     logging: *default-logging
     restart: unless-stopped
     # Not read_only: compose refuses inline-content `configs` (the channel
@@ -594,7 +594,7 @@ services:
   # install-pg-backup.sh creates the directory. create_host_path: false so a
   # missing dir fails loudly instead of docker creating a root-owned one.
   node-exporter:
-    image: prom/node-exporter:v1.12.1@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
     logging: *default-logging
     restart: unless-stopped
     pid: host
@@ -631,7 +631,7 @@ services:
   # Admin password from .env (GRAFANA_ADMIN_PASSWORD).
   grafana:
     logging: *default-logging
-    image: grafana/grafana-oss:11.3.0@sha256:a0f881232a6fb71a0554a47d0fe2203b6888fe77f4cefb7ea62bed7eb54e13c3
+    image: grafana/grafana-oss:13.0.2@sha256:5dad0df181cb644a14e13617b913b261a54f7d4fd4510721dba420929f35bea2
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
